@@ -1,0 +1,511 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2870
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 # 04_MODULES.md\
+\
+> Project: Sophos Operations Platform (SOP)\
+> Version: 1.1.0\
+> Status: Approved\
+> Owner: Single AI Agent\
+\
+---\
+\
+# 1. Purpose\
+\
+This document defines all application modules, their responsibilities, ownership and boundaries.\
+\
+Each module owns a single business domain.\
+\
+Modules must remain independent and communicate only through Services.\
+\
+---\
+\
+# 2. Version 1 Modules\
+\
+Version 1 consists of the following modules:\
+\
+1. Authentication\
+2. Settings\
+3. Synchronization\
+4. Endpoints\
+5. Firewall\
+6. Alerts\
+7. Reports\
+8. Dashboard\
+\
+No additional modules should be created in Version 1.\
+\
+---\
+\
+# 3. Module Dependency\
+\
+Authentication\
+\
+\uc0\u8595 \
+\
+Settings\
+\
+\uc0\u8595 \
+\
+Synchronization\
+\
+\uc0\u8595 \
+\
+Endpoints\
+\
+\uc0\u8595 \
+\
+Firewall\
+\
+\uc0\u8595 \
+\
+Alerts\
+\
+\uc0\u8595 \
+\
+Reports\
+\
+\uc0\u8595 \
+\
+Dashboard\
+\
+Dashboard is always the final consumer.\
+\
+No module may depend on Dashboard.\
+\
+---\
+\
+# 4. Authentication Module\
+\
+Purpose\
+\
+Manage user authentication.\
+\
+Responsibilities\
+\
+- Login\
+- JWT Authentication\
+- Token Validation\
+- Password Change\
+- Session Validation\
+\
+Owns\
+\
+- User Authentication\
+\
+Does NOT Handle\
+\
+- Sophos APIs\
+- Dashboard\
+- Reports\
+- Synchronization\
+\
+---\
+\
+# 5. Settings Module\
+\
+Purpose\
+\
+Store and manage application configuration.\
+\
+Responsibilities\
+\
+- Sophos Central Configuration\
+- Firewall Configuration\
+- Application Configuration\
+- Synchronization Configuration\
+\
+Owns\
+\
+- Application Settings\
+\
+Does NOT Handle\
+\
+- Business Logic\
+- Synchronization\
+- Reports\
+\
+---\
+\
+# 6. Synchronization Module\
+\
+Purpose\
+\
+Synchronize data from external systems into the local database.\
+\
+This is the only module allowed to communicate with external APIs.\
+\
+Responsibilities\
+\
+- API Authentication\
+- API Communication\
+- Data Synchronization\
+- Synchronization Logs\
+- Synchronization Status\
+- Error Handling\
+- Retry Logic\
+\
+Contains Connectors\
+\
+- Sophos Central Connector\
+- Sophos Firewall Connector\
+\
+Future Connectors\
+\
+- FortiGate Connector\
+- Microsoft Defender Connector\
+\
+Owns\
+\
+External Integrations\
+\
+Does NOT Handle\
+\
+- Dashboard\
+- Reports\
+- UI Rendering\
+\
+---\
+\
+# 7. Endpoint Module\
+\
+Purpose\
+\
+Manage synchronized endpoint inventory.\
+\
+Responsibilities\
+\
+- Endpoint List\
+- Endpoint Details\
+- Operating System\
+- Health Status\
+- Protection Status\
+- Last Seen\
+- Search\
+- Filtering\
+\
+Consumes\
+\
+Synchronization Module\
+\
+Owns\
+\
+Endpoint Data\
+\
+---\
+\
+# 8. Firewall Module\
+\
+Purpose\
+\
+Manage synchronized firewall information.\
+\
+Supported\
+\
+- Sophos XGS 2100\
+- Sophos XGS 135\
+\
+Responsibilities\
+\
+- Firewall Information\
+- Device Status\
+- Firmware Version\
+- Interface Status\
+- VPN Status\
+- WAN Status\
+- Device Health\
+\
+Consumes\
+\
+Synchronization Module\
+\
+Owns\
+\
+Firewall Data\
+\
+Version 1 is Read Only.\
+\
+No configuration changes are allowed.\
+\
+---\
+\
+# 9. Alerts Module\
+\
+Purpose\
+\
+Manage synchronized security alerts.\
+\
+Responsibilities\
+\
+- Alert List\
+- Alert Details\
+- Alert History\
+- Alert Severity\
+- Alert Status\
+\
+Consumes\
+\
+Synchronization Module\
+\
+Owns\
+\
+Alert Data\
+\
+---\
+\
+# 10. Reports Module\
+\
+Purpose\
+\
+Generate operational reports.\
+\
+Responsibilities\
+\
+- Endpoint Reports\
+- Alert Reports\
+- Firewall Reports\
+- Summary Reports\
+\
+Consumes\
+\
+Endpoints\
+\
+Firewall\
+\
+Alerts\
+\
+Owns\
+\
+Generated Reports\
+\
+Does NOT Perform\
+\
+Synchronization\
+\
+---\
+\
+# 11. Dashboard Module\
+\
+Purpose\
+\
+Provide a centralized operational overview.\
+\
+Responsibilities\
+\
+- Dashboard Widgets\
+- Statistics\
+- Summary Cards\
+- Latest Alerts\
+- Device Summary\
+- Synchronization Status\
+\
+Consumes\
+\
+- Endpoints\
+- Firewall\
+- Alerts\
+- Reports\
+- Settings\
+\
+Dashboard never communicates directly with external APIs.\
+\
+Dashboard always reads local database data.\
+\
+---\
+\
+# 12. Module Communication Rules\
+\
+Allowed\
+\
+Dashboard\
+\
+\uc0\u8595 \
+\
+Reports\
+\
+\uc0\u8595 \
+\
+Endpoints\
+\
+\uc0\u8595 \
+\
+Synchronization\
+\
+Allowed\
+\
+Dashboard\
+\
+\uc0\u8595 \
+\
+Firewall\
+\
+\uc0\u8595 \
+\
+Synchronization\
+\
+Allowed\
+\
+Dashboard\
+\
+\uc0\u8595 \
+\
+Alerts\
+\
+\uc0\u8595 \
+\
+Synchronization\
+\
+Not Allowed\
+\
+Endpoint\
+\
+\uc0\u8595 \
+\
+Firewall\
+\
+Firewall\
+\
+\uc0\u8595 \
+\
+Endpoint\
+\
+Alerts\
+\
+\uc0\u8595 \
+\
+Firewall\
+\
+Dashboard\
+\
+\uc0\u8595 \
+\
+Synchronization\
+\
+Modules must never create circular dependencies.\
+\
+---\
+\
+# 13. Shared Services\
+\
+The following shared services may be used by all modules:\
+\
+- Logger\
+- Configuration\
+- Authentication\
+- Database\
+- Validation\
+- HTTP Client\
+- Date & Time\
+- Utilities\
+\
+Shared services must never contain business logic.\
+\
+---\
+\
+# 14. Synchronization Ownership\
+\
+Only the Synchronization Module may:\
+\
+- Authenticate with external APIs\
+- Call external APIs\
+- Synchronize external data\
+- Update synchronized records\
+\
+No other module may communicate directly with:\
+\
+- Sophos Central\
+- Sophos Firewall\
+\
+All modules consume synchronized local database data only.\
+\
+---\
+\
+# 15. Read / Write Permissions\
+\
+Authentication\
+\
+Read + Write\
+\
+Settings\
+\
+Read + Write\
+\
+Synchronization\
+\
+Read External APIs\
+\
+Write Local Database\
+\
+Endpoints\
+\
+Read Database\
+\
+Firewall\
+\
+Read Database\
+\
+Alerts\
+\
+Read Database\
+\
+Reports\
+\
+Read Database\
+\
+Dashboard\
+\
+Read Database\
+\
+Only Authentication, Settings and Synchronization may write data in Version 1.\
+\
+---\
+\
+# 16. Future Modules (Reserved)\
+\
+The following modules are reserved for future versions:\
+\
+- Notifications\
+- Backup\
+- Scheduler\
+- Change Tracking\
+- Audit\
+- AI Assistant\
+- Automation\
+- FortiGate Management\
+- Microsoft Defender\
+\
+These modules are intentionally excluded from Version 1.\
+\
+---\
+\
+# 17. Definition of Module Completion\
+\
+A module is complete only when:\
+\
+\uc0\u10003  Business Logic Implemented\
+\
+\uc0\u10003  Database Integrated\
+\
+\uc0\u10003  APIs Available\
+\
+\uc0\u10003  Validation Implemented\
+\
+\uc0\u10003  Error Handling Implemented\
+\
+\uc0\u10003  Logging Implemented\
+\
+\uc0\u10003  Documentation Updated\
+\
+\uc0\u10003  Docker Compatible\
+\
+\uc0\u10003  No Mock Data\
+\
+\uc0\u10003  Production Ready\
+\
+---\
+\
+End of Document}

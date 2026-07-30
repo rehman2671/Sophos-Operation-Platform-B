@@ -1,0 +1,257 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2870
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 # 01_PROJECT_VISION.md\
+\
+> Project: Sophos Operations Platform (SOP)\
+> Version: 1.0.0\
+> Status: Approved\
+> Owner: Single AI Agent\
+\
+---\
+\
+# 1. Vision\
+\
+Sophos Operations Platform (SOP) is a lightweight, local-first web application designed to simplify daily IT security operations by providing a single interface for monitoring, reporting, and managing Sophos security infrastructure.\
+\
+The platform focuses on reducing repetitive manual tasks while keeping the system simple, fast, and production-ready.\
+\
+Version 1 is designed for a single administrator managing Sophos infrastructure.\
+\
+---\
+\
+# 2. Problem Statement\
+\
+Current daily operations require administrators to switch between multiple Sophos portals to perform routine tasks.\
+\
+Examples include:\
+\
+- Checking endpoint health\
+- Monitoring active alerts\
+- Reviewing threats\
+- Viewing firewall status\
+- Creating reports\
+- Tracking security events\
+\
+This consumes time and increases operational overhead.\
+\
+---\
+\
+# 3. Objective\
+\
+Build a centralized operations dashboard that provides a unified view of Sophos infrastructure without replacing Sophos Central.\
+\
+The platform should:\
+\
+- Reduce manual monitoring\
+- Improve operational visibility\
+- Generate reports quickly\
+- Centralize endpoint information\
+- Centralize firewall information\
+- Keep deployment simple\
+- Remain easy to maintain\
+\
+---\
+\
+# 4. Target User\
+\
+Primary User\
+\
+- IT Administrator\
+\
+Current Scope\
+\
+- Single User\
+- Single Organization\
+- Local Deployment\
+\
+---\
+\
+# 5. Supported Infrastructure\
+\
+## Sophos Central\
+\
+- Device Inventory\
+- Endpoint Status\
+- Alerts\
+- Threats\
+- Policies (Read Only)\
+\
+## Endpoint Protection\
+\
+- Sophos XDR\
+- Sophos MDR\
+\
+## Firewalls\
+\
+- Sophos XGS 2100\
+- Sophos XGS 135\
+\
+---\
+\
+# 6. Version 1 Features\
+\
+## Authentication\
+\
+- Secure Login\
+- JWT Authentication\
+- Password Change\
+- User Profile\
+\
+---\
+\
+## Dashboard\
+\
+- Security Overview\
+- Endpoint Summary\
+- Firewall Summary\
+- Alert Summary\
+- Threat Summary\
+- Last Synchronization Status\
+\
+---\
+\
+## Endpoint Management\
+\
+- Endpoint Inventory\
+- Health Status\
+- Operating System\
+- Last Seen\
+- Protection Status\
+\
+---\
+\
+## Firewall\
+\
+- Device Status\
+- Firmware Version\
+- HA Status (if available)\
+- WAN Status\
+- VPN Status\
+- Interface Summary\
+\
+---\
+\
+## Alerts\
+\
+- Critical Alerts\
+- Warning Alerts\
+- Alert History\
+\
+---\
+\
+## Reports\
+\
+- Endpoint Report\
+- Alert Report\
+- Threat Report\
+- Firewall Summary\
+\
+---\
+\
+## Settings\
+\
+- Sophos API Configuration\
+- Database Settings\
+- Application Settings\
+\
+---\
+\
+# 7. Design Principles\
+\
+The application must always be:\
+\
+- Simple\
+- Fast\
+- Modular\
+- Readable\
+- Maintainable\
+- Production Ready\
+\
+Every feature should have a clear purpose.\
+\
+Complexity should be avoided unless necessary.\
+\
+---\
+\
+# 8. Operational Principles\
+\
+- Local-first deployment\
+- Real Sophos APIs only\
+- No mock data\
+- No fake services\
+- No hardcoded values\
+- Configuration through environment variables\
+- Database migrations only\
+- Structured logging\
+- Modular development\
+\
+---\
+\
+# 9. Version 1 Limitations\
+\
+The following features are intentionally excluded.\
+\
+- Multi-user management\
+- RBAC\
+- Multi-tenant architecture\
+- AI Assistant\
+- Auto Remediation\
+- Automation Playbooks\
+- Email Notifications\
+- Mobile Application\
+- Cloud Deployment\
+- FortiGate Integration\
+\
+These may be added in future versions.\
+\
+---\
+\
+# 10. Success Criteria\
+\
+Version 1 will be considered successful when the administrator can:\
+\
+\uc0\u10003  Login securely\
+\
+\uc0\u10003  Connect to Sophos Central\
+\
+\uc0\u10003  Synchronize endpoint data\
+\
+\uc0\u10003  Synchronize firewall data\
+\
+\uc0\u10003  View dashboard summaries\
+\
+\uc0\u10003  View active alerts\
+\
+\uc0\u10003  Generate reports\
+\
+\uc0\u10003  Deploy using Docker\
+\
+\uc0\u10003  Run on Ubuntu Server\
+\
+without modifying application source code.\
+\
+---\
+\
+# 11. Future Expansion\
+\
+The architecture should allow future support for:\
+\
+- FortiGate Firewalls\
+- Microsoft Defender\
+- Azure\
+- Microsoft 365\
+- Multiple Users\
+- Notifications\
+- AI Assistant\
+- Automation Workflows\
+\
+These features are not part of Version 1.\
+\
+---\
+\
+End of Document}

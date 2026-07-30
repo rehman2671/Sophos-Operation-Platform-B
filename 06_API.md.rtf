@@ -1,0 +1,416 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2870
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 # 06_API.md\
+\
+> Project: Sophos Operations Platform (SOP)\
+> Version: 1.1.0\
+> Status: Approved\
+> API Style: REST\
+> Response Format: JSON\
+> Authentication: JWT Bearer Token\
+\
+---\
+\
+# 1. Purpose\
+\
+This document defines all REST APIs for Version 1.\
+\
+The API layer is the only communication channel between the frontend and backend.\
+\
+Frontend must never communicate directly with external systems such as Sophos Central or Sophos Firewall.\
+\
+---\
+\
+# 2. API Principles\
+\
+The API must always be:\
+\
+- RESTful\
+- Stateless\
+- Versioned\
+- Secure\
+- Consistent\
+- JSON Only\
+- Production Ready\
+\
+---\
+\
+# 3. Base URL\
+\
+All endpoints begin with:\
+\
+```\
+/api/v1\
+```\
+\
+Future versions\
+\
+```\
+/api/v2\
+```\
+\
+---\
+\
+# 4. Authentication\
+\
+Authentication Method\
+\
+JWT Bearer Token\
+\
+Protected APIs require\
+\
+```\
+Authorization: Bearer <token>\
+```\
+\
+---\
+\
+# 5. Standard Response\
+\
+Success\
+\
+```json\
+\{\
+  "success": true,\
+  "message": "",\
+  "data": \{\}\
+\}\
+```\
+\
+Error\
+\
+```json\
+\{\
+  "success": false,\
+  "message": "",\
+  "errors": []\
+\}\
+```\
+\
+This response format is mandatory for every endpoint.\
+\
+---\
+\
+# 6. API Categories\
+\
+Version 1 contains the following API groups:\
+\
+- Authentication\
+- Configuration\
+- Synchronization\
+- Dashboard\
+- Endpoints\
+- Firewalls\
+- Alerts\
+- Reports\
+- System\
+\
+---\
+\
+# 7. Authentication APIs\
+\
+| Method | Endpoint | Purpose |\
+|---------|----------|---------|\
+| POST | /auth/login | Login |\
+| POST | /auth/logout | Logout |\
+| POST | /auth/change-password | Change Password |\
+| GET | /auth/profile | Current User |\
+\
+---\
+\
+# 8. Configuration APIs\
+\
+| Method | Endpoint | Purpose |\
+|---------|----------|---------|\
+| GET | /settings | Get Settings |\
+| PUT | /settings | Update Settings |\
+| POST | /settings/test-connection | Verify Configuration |\
+\
+Configuration APIs never synchronize data.\
+\
+---\
+\
+# 9. Synchronization APIs\
+\
+Purpose\
+\
+Synchronize external systems into the local database.\
+\
+Only these APIs communicate with the Synchronization Module.\
+\
+| Method | Endpoint | Purpose |\
+|---------|----------|---------|\
+| POST | /sync/all | Full Synchronization |\
+| POST | /sync/endpoints | Synchronize Endpoints |\
+| POST | /sync/firewalls | Synchronize Firewalls |\
+| POST | /sync/alerts | Synchronize Alerts |\
+| GET | /sync/status | Synchronization Status |\
+| GET | /sync/history | Synchronization History |\
+\
+Future connectors should extend the Synchronization Module without changing other API groups.\
+\
+---\
+\
+# 10. Dashboard APIs\
+\
+| Method | Endpoint | Purpose |\
+|---------|----------|---------|\
+| GET | /dashboard/summary | Dashboard Summary |\
+| GET | /dashboard/recent-alerts | Recent Alerts |\
+| GET | /dashboard/statistics | Dashboard Statistics |\
+\
+Dashboard APIs always return data from the local database.\
+\
+---\
+\
+# 11. Endpoint APIs\
+\
+| Method | Endpoint | Purpose |\
+|---------|----------|---------|\
+| GET | /endpoints | Endpoint List |\
+| GET | /endpoints/\{id\} | Endpoint Details |\
+| GET | /endpoints/health | Health Summary |\
+| GET | /endpoints/status | Protection Status |\
+\
+Read-only in Version 1.\
+\
+---\
+\
+# 12. Firewall APIs\
+\
+| Method | Endpoint | Purpose |\
+|---------|----------|---------|\
+| GET | /firewalls | Firewall List |\
+| GET | /firewalls/\{id\} | Firewall Details |\
+| GET | /firewalls/status | Firewall Status |\
+\
+Read-only in Version 1.\
+\
+---\
+\
+# 13. Alert APIs\
+\
+| Method | Endpoint | Purpose |\
+|---------|----------|---------|\
+| GET | /alerts | Alert List |\
+| GET | /alerts/\{id\} | Alert Details |\
+| GET | /alerts/critical | Critical Alerts |\
+| GET | /alerts/statistics | Alert Statistics |\
+\
+Read-only in Version 1.\
+\
+---\
+\
+# 14. Report APIs\
+\
+| Method | Endpoint | Purpose |\
+|---------|----------|---------|\
+| GET | /reports | Report List |\
+| POST | /reports/generate | Generate Report |\
+| GET | /reports/download/\{id\} | Download Report |\
+\
+Reports are generated only from synchronized database data.\
+\
+---\
+\
+# 15. System APIs\
+\
+| Method | Endpoint | Purpose |\
+|---------|----------|---------|\
+| GET | /health | Application Health |\
+| GET | /version | Application Version |\
+\
+---\
+\
+# 16. HTTP Status Codes\
+\
+| Code | Meaning |\
+|------|---------|\
+| 200 | Success |\
+| 201 | Created |\
+| 204 | No Content |\
+| 400 | Bad Request |\
+| 401 | Unauthorized |\
+| 403 | Forbidden |\
+| 404 | Not Found |\
+| 409 | Conflict |\
+| 422 | Validation Error |\
+| 500 | Internal Server Error |\
+\
+---\
+\
+# 17. API Rules\
+\
+Every endpoint must:\
+\
+- Validate Input\
+- Authenticate User\
+- Authorize Access\
+- Log Requests\
+- Handle Exceptions\
+- Return Standard Response\
+- Return JSON Only\
+\
+---\
+\
+# 18. Security Rules\
+\
+APIs must never:\
+\
+- Return HTML\
+- Expose Stack Traces\
+- Expose Passwords\
+- Expose Secrets\
+- Expose Tokens\
+- Communicate directly with external systems except through the Synchronization Module\
+\
+---\
+\
+# 19. API Ownership\
+\
+Authentication Module\
+\
+\uc0\u8595 \
+\
+Authentication APIs\
+\
+Settings Module\
+\
+\uc0\u8595 \
+\
+Configuration APIs\
+\
+Synchronization Module\
+\
+\uc0\u8595 \
+\
+Synchronization APIs\
+\
+Dashboard Module\
+\
+\uc0\u8595 \
+\
+Dashboard APIs\
+\
+Endpoint Module\
+\
+\uc0\u8595 \
+\
+Endpoint APIs\
+\
+Firewall Module\
+\
+\uc0\u8595 \
+\
+Firewall APIs\
+\
+Alerts Module\
+\
+\uc0\u8595 \
+\
+Alert APIs\
+\
+Reports Module\
+\
+\uc0\u8595 \
+\
+Report APIs\
+\
+---\
+\
+# 20. API Flow\
+\
+```\
+Frontend\
+\
+\uc0\u8595 \
+\
+REST API\
+\
+\uc0\u8595 \
+\
+Business Module\
+\
+\uc0\u8595 \
+\
+Synchronization Module (if required)\
+\
+\uc0\u8595 \
+\
+Database\
+\
+\uc0\u8595 \
+\
+Response\
+```\
+\
+For synchronization requests:\
+\
+```\
+Frontend\
+\
+\uc0\u8595 \
+\
+Synchronization API\
+\
+\uc0\u8595 \
+\
+Synchronization Module\
+\
+\uc0\u8595 \
+\
+External System\
+\
+\uc0\u8595 \
+\
+Database\
+\
+\uc0\u8595 \
+\
+Response\
+```\
+\
+---\
+\
+# 21. Future APIs (Reserved)\
+\
+Reserved for future versions:\
+\
+- Notifications\
+- Scheduler\
+- Automation\
+- Audit\
+- AI Assistant\
+- FortiGate Management\
+- Microsoft Defender\
+\
+---\
+\
+# 22. Definition of Complete\
+\
+The API layer is complete when:\
+\
+\uc0\u10003  All endpoints implemented\
+\
+\uc0\u10003  JWT Authentication enabled\
+\
+\uc0\u10003  Validation implemented\
+\
+\uc0\u10003  Standard responses used\
+\
+\uc0\u10003  Error handling implemented\
+\
+\uc0\u10003  Logging enabled\
+\
+\uc0\u10003  OpenAPI documentation generated\
+\
+\uc0\u10003  Production ready\
+\
+---\
+\
+End of Document}

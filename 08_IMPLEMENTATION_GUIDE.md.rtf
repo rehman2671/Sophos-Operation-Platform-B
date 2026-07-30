@@ -1,0 +1,506 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2870
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 # 08_IMPLEMENTATION_GUIDE.md\
+\
+> Project: Sophos Operations Platform (SOP)\
+> Version: 1.1.0\
+> Status: Approved\
+> Purpose: Implementation Roadmap\
+\
+---\
+\
+# 1. Purpose\
+\
+This document defines the implementation sequence for Version 1.\
+\
+It provides a step-by-step development roadmap for a single AI agent or developer.\
+\
+The goal is to build the application incrementally while keeping the system functional at every stage.\
+\
+---\
+\
+# 2. Development Principles\
+\
+Follow these principles throughout implementation:\
+\
+- Build one module at a time.\
+- Complete each phase before starting the next.\
+- Keep the application runnable after every milestone.\
+- Never leave partially implemented modules.\
+- Do not skip testing or validation.\
+\
+---\
+\
+# 3. Implementation Order\
+\
+Development must follow this sequence:\
+\
+1. Project Foundation\
+2. Database\
+3. Authentication\
+4. Settings\
+5. Synchronization\
+6. Endpoints\
+7. Firewall\
+8. Alerts\
+9. Reports\
+10. Dashboard\
+11. Testing\
+12. Docker Validation\
+13. Production Readiness\
+\
+No phase should begin until the previous phase is complete.\
+\
+---\
+\
+# Phase 1 \'96 Project Foundation\
+\
+Objective\
+\
+Create the project structure and development environment.\
+\
+Tasks\
+\
+- Create backend project\
+- Create frontend project\
+- Configure Python environment\
+- Configure Node.js environment\
+- Configure Docker\
+- Configure PostgreSQL\
+- Configure Alembic\
+- Configure logging\
+- Configure environment variables\
+- Configure project settings\
+\
+Deliverables\
+\
+- Project builds successfully\
+- Backend starts\
+- Frontend starts\
+- Database connection verified\
+\
+Exit Criteria\
+\
+\uc0\u10003  Application starts without errors.\
+\
+---\
+\
+# Phase 2 \'96 Database\
+\
+Objective\
+\
+Create the database schema.\
+\
+Tasks\
+\
+- Configure SQLAlchemy\
+- Configure Alembic\
+- Create base models\
+- Create migrations\
+- Apply migrations\
+- Verify schema\
+\
+Deliverables\
+\
+- users\
+- settings\
+- endpoints\
+- firewalls\
+- alerts\
+- reports\
+\
+Exit Criteria\
+\
+\uc0\u10003  Database created successfully.\
+\
+---\
+\
+# Phase 3 \'96 Authentication\
+\
+Objective\
+\
+Implement user authentication.\
+\
+Tasks\
+\
+- User model\
+- Login\
+- JWT\
+- Password hashing\
+- Protected routes\
+- Current user API\
+\
+Deliverables\
+\
+- Login API\
+- JWT authentication\
+- Authorization middleware\
+\
+Exit Criteria\
+\
+\uc0\u10003  User login works successfully.\
+\
+---\
+\
+# Phase 4 \'96 Settings\
+\
+Objective\
+\
+Implement application configuration.\
+\
+Tasks\
+\
+- Settings model\
+- Settings API\
+- Configuration validation\
+- Connection test API\
+- Secure credential storage\
+\
+Deliverables\
+\
+- Settings CRUD\
+- Connection verification\
+\
+Exit Criteria\
+\
+\uc0\u10003  Configuration saved successfully.\
+\
+---\
+\
+# Phase 5 \'96 Synchronization\
+\
+Objective\
+\
+Implement external system synchronization.\
+\
+Tasks\
+\
+- Synchronization service\
+- Sophos Central connector\
+- Sophos Firewall connector\
+- Token management\
+- API client\
+- Retry logic\
+- Synchronization logging\
+- Synchronization status\
+\
+Deliverables\
+\
+- Endpoint synchronization\
+- Firewall synchronization\
+- Alert synchronization\
+\
+Exit Criteria\
+\
+\uc0\u10003  Data synchronized successfully.\
+\
+---\
+\
+# Phase 6 \'96 Endpoint Module\
+\
+Objective\
+\
+Implement endpoint management.\
+\
+Tasks\
+\
+- Endpoint list\
+- Endpoint details\
+- Filtering\
+- Search\
+- Pagination\
+- Health summary\
+\
+Deliverables\
+\
+- Endpoint APIs\
+- Endpoint UI\
+\
+Exit Criteria\
+\
+\uc0\u10003  Endpoint data displayed correctly.\
+\
+---\
+\
+# Phase 7 \'96 Firewall Module\
+\
+Objective\
+\
+Implement firewall management.\
+\
+Tasks\
+\
+- Firewall list\
+- Firewall details\
+- Device status\
+- Firmware information\
+- VPN status\
+- WAN status\
+\
+Deliverables\
+\
+- Firewall APIs\
+- Firewall UI\
+\
+Exit Criteria\
+\
+\uc0\u10003  Firewall information displayed correctly.\
+\
+---\
+\
+# Phase 8 \'96 Alerts Module\
+\
+Objective\
+\
+Implement alert management.\
+\
+Tasks\
+\
+- Alert list\
+- Alert details\
+- Severity filters\
+- Status filters\
+- Search\
+\
+Deliverables\
+\
+- Alert APIs\
+- Alert UI\
+\
+Exit Criteria\
+\
+\uc0\u10003  Alerts displayed correctly.\
+\
+---\
+\
+# Phase 9 \'96 Reports\
+\
+Objective\
+\
+Generate operational reports.\
+\
+Tasks\
+\
+- Report generation\
+- Report storage\
+- Download API\
+- Export functionality\
+\
+Deliverables\
+\
+- Report APIs\
+- Report downloads\
+\
+Exit Criteria\
+\
+\uc0\u10003  Reports generated successfully.\
+\
+---\
+\
+# Phase 10 \'96 Dashboard\
+\
+Objective\
+\
+Provide a centralized operational dashboard.\
+\
+Tasks\
+\
+- Summary cards\
+- Device statistics\
+- Alert statistics\
+- Synchronization status\
+- Recent alerts\
+\
+Deliverables\
+\
+- Dashboard APIs\
+- Dashboard UI\
+\
+Exit Criteria\
+\
+\uc0\u10003  Dashboard displays live synchronized data.\
+\
+---\
+\
+# Phase 11 \'96 Testing\
+\
+Objective\
+\
+Verify application quality.\
+\
+Tasks\
+\
+- API testing\
+- Database testing\
+- Authentication testing\
+- Synchronization testing\
+- UI testing\
+- Error handling\
+- Edge cases\
+\
+Exit Criteria\
+\
+\uc0\u10003  No critical issues remain.\
+\
+---\
+\
+# Phase 12 \'96 Docker Validation\
+\
+Objective\
+\
+Validate containerized deployment.\
+\
+Tasks\
+\
+- Build Docker images\
+- Start Docker Compose\
+- Verify services\
+- Verify database\
+- Verify networking\
+- Verify environment variables\
+\
+Exit Criteria\
+\
+\uc0\u10003  Application runs successfully using Docker.\
+\
+---\
+\
+# Phase 13 \'96 Production Readiness\
+\
+Objective\
+\
+Prepare the application for deployment.\
+\
+Tasks\
+\
+- Security review\
+- Remove debug settings\
+- Environment validation\
+- Logging verification\
+- Backup verification\
+- Documentation review\
+- Version update\
+\
+Exit Criteria\
+\
+\uc0\u10003  Application is ready for production deployment.\
+\
+---\
+\
+# 4. Milestone Checklist\
+\
+Milestone 1\
+\
+\uc0\u10003  Foundation Complete\
+\
+Milestone 2\
+\
+\uc0\u10003  Database Ready\
+\
+Milestone 3\
+\
+\uc0\u10003  Authentication Ready\
+\
+Milestone 4\
+\
+\uc0\u10003  Synchronization Operational\
+\
+Milestone 5\
+\
+\uc0\u10003  Operations Modules Complete\
+\
+Milestone 6\
+\
+\uc0\u10003  Dashboard Complete\
+\
+Milestone 7\
+\
+\uc0\u10003  Production Ready\
+\
+---\
+\
+# 5. Development Rules\
+\
+During implementation:\
+\
+- Follow 03_DEVELOPMENT_RULES.md\
+- Follow 04_MODULES.md\
+- Follow 05_DATABASE.md\
+- Follow 06_API.md\
+\
+Never bypass these documents.\
+\
+---\
+\
+# 6. Definition of Done\
+\
+A phase is complete only when:\
+\
+\uc0\u10003  Code implemented\
+\
+\uc0\u10003  Database integrated\
+\
+\uc0\u10003  APIs functional\
+\
+\uc0\u10003  Frontend integrated\
+\
+\uc0\u10003  Validation complete\
+\
+\uc0\u10003  Logging implemented\
+\
+\uc0\u10003  Error handling complete\
+\
+\uc0\u10003  Documentation updated\
+\
+\uc0\u10003  Docker verified\
+\
+\uc0\u10003  Production standards met\
+\
+---\
+\
+# 7. Final Acceptance Criteria\
+\
+Version 1 is accepted when:\
+\
+\uc0\u10003  All planned modules implemented\
+\
+\uc0\u10003  Authentication operational\
+\
+\uc0\u10003  Synchronization operational\
+\
+\uc0\u10003  Dashboard functional\
+\
+\uc0\u10003  Reports generated successfully\
+\
+\uc0\u10003  No mock data\
+\
+\uc0\u10003  Docker deployment successful\
+\
+\uc0\u10003  Production ready\
+\
+---\
+\
+# 8. Future Implementation (Out of Scope)\
+\
+The following are reserved for future versions:\
+\
+- Multi-user support\
+- Role-Based Access Control (RBAC)\
+- Notifications\
+- Scheduler\
+- Audit logging\
+- Automation workflows\
+- AI Assistant\
+- FortiGate management\
+- Microsoft Defender integration\
+\
+These features must not be implemented in Version 1.\
+\
+---\
+\
+End of Document}

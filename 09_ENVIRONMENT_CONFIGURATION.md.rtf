@@ -1,0 +1,347 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2870
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 # 09_ENVIRONMENT_CONFIGURATION.md\
+\
+> Project: Sophos Operations Platform (SOP)\
+> Version: 1.1.0\
+> Status: Approved\
+> Purpose: Environment Configuration & Secret Management\
+\
+---\
+\
+# 1. Purpose\
+\
+This document defines the complete environment configuration for Version 1.\
+\
+It specifies:\
+\
+- Environment variables\
+- Secret management\
+- Encryption strategy\
+- Configuration ownership\
+- Logging configuration\
+- Development and Production behavior\
+\
+This document is the single source of truth for application configuration.\
+\
+---\
+\
+# 2. Configuration Principles\
+\
+The application follows these principles:\
+\
+- Configuration must never be hardcoded.\
+- Secrets must never be committed to Git.\
+- Sensitive values must be encrypted before database storage.\
+- Environment variables take precedence over default values.\
+- Development and Production must use separate environment files.\
+\
+---\
+\
+# 3. Environment Files\
+\
+Version 1 uses the following files:\
+\
+```\
+.env.example\
+.env.development\
+.env.production\
+```\
+\
+Rules\
+\
+- `.env.example` contains placeholders only.\
+- `.env.development` is for local development.\
+- `.env.production` is used on Ubuntu production servers.\
+- `.env` must never be committed to version control.\
+\
+---\
+\
+# 4. Application Variables\
+\
+```\
+APP_NAME=Sophos Operations Platform\
+\
+APP_ENV=development\
+\
+APP_DEBUG=true\
+\
+APP_HOST=0.0.0.0\
+\
+APP_PORT=8000\
+\
+APP_TIMEZONE=Asia/Kolkata\
+\
+APP_LOG_LEVEL=INFO\
+```\
+\
+---\
+\
+# 5. Security Variables\
+\
+```\
+SECRET_KEY=\
+\
+JWT_SECRET=\
+\
+JWT_EXPIRE_HOURS=8\
+\
+APP_ENCRYPTION_KEY=\
+```\
+\
+Rules\
+\
+- Minimum 32-byte cryptographic keys.\
+- Keys must be randomly generated.\
+- Never hardcode values.\
+\
+---\
+\
+# 6. Administrator Configuration\
+\
+```\
+ADMIN_USERNAME=admin\
+\
+ADMIN_PASSWORD=\
+\
+ADMIN_EMAIL=\
+```\
+\
+Rules\
+\
+- Initial administrator is created automatically on first startup.\
+- Creation occurs only if no administrator exists.\
+- Password must be hashed before storage.\
+\
+---\
+\
+# 7. PostgreSQL Configuration\
+\
+```\
+POSTGRES_HOST=postgres\
+\
+POSTGRES_PORT=5432\
+\
+POSTGRES_DB=sop\
+\
+POSTGRES_USER=sop\
+\
+POSTGRES_PASSWORD=\
+```\
+\
+Application Connection\
+\
+```\
+DATABASE_URL=\
+```\
+\
+Rules\
+\
+- SQLAlchemy uses DATABASE_URL.\
+- Alembic uses the same connection.\
+\
+---\
+\
+# 8. Sophos Central Configuration\
+\
+```\
+SOPHOS_BASE_URL=https://api.central.sophos.com\
+\
+SOPHOS_TOKEN_URL=https://id.sophos.com/api/v2/oauth2/token\
+\
+SOPHOS_CLIENT_ID=\
+\
+SOPHOS_CLIENT_SECRET=\
+\
+SOPHOS_TENANT_ID=\
+```\
+\
+Rules\
+\
+- Version 1 supports a single tenant.\
+- Client Secret must be encrypted when stored in the database.\
+\
+---\
+\
+# 9. Sophos Firewall Configuration\
+\
+```\
+FIREWALL_HOST=\
+\
+FIREWALL_PORT=4444\
+\
+FIREWALL_USERNAME=\
+\
+FIREWALL_PASSWORD=\
+```\
+\
+Rules\
+\
+- HTTPS only.\
+- Password must be encrypted before database storage.\
+\
+---\
+\
+# 10. Synchronization Configuration\
+\
+```\
+SYNC_ENABLED=true\
+\
+SYNC_TIMEOUT=60\
+\
+SYNC_RETRY_COUNT=3\
+\
+SYNC_VERIFY_SSL=true\
+```\
+\
+Rules\
+\
+- Synchronization is manual in Version 1.\
+- Background scheduler is out of scope.\
+\
+---\
+\
+# 11. Logging Configuration\
+\
+```\
+LOG_DIRECTORY=logs\
+\
+LOG_LEVEL=INFO\
+\
+LOG_ROTATION_SIZE=10MB\
+\
+LOG_RETENTION_DAYS=30\
+```\
+\
+Log Files\
+\
+```\
+logs/\
+\
+application.log\
+\
+sync.log\
+\
+error.log\
+\
+audit.log\
+```\
+\
+Rules\
+\
+- Structured logging only.\
+- Never log passwords, secrets, JWT tokens, or encryption keys.\
+\
+---\
+\
+# 12. Encryption Policy\
+\
+Sensitive values include:\
+\
+- Sophos Client Secret\
+- Firewall Password\
+\
+Encryption Rules\
+\
+- Encrypt before database storage.\
+- Decrypt only when required.\
+- Use `APP_ENCRYPTION_KEY`.\
+- Never expose decrypted values through APIs or logs.\
+\
+---\
+\
+# 13. Configuration Ownership\
+\
+| Configuration | Source |\
+|---------------|--------|\
+| Infrastructure | Environment Variables |\
+| Application Settings | Database |\
+| Secrets | Encrypted Database |\
+| Runtime Configuration | Environment Variables |\
+\
+---\
+\
+# 14. Development Configuration\
+\
+Development environment:\
+\
+- Debug enabled\
+- Local PostgreSQL\
+- Local frontend\
+- Local backend\
+- Manual synchronization\
+\
+---\
+\
+# 15. Production Configuration\
+\
+Production environment:\
+\
+- Debug disabled\
+- HTTPS enabled\
+- Docker deployment\
+- Ubuntu Server\
+- Environment variables managed securely\
+\
+---\
+\
+# 16. Validation Rules\
+\
+Application startup must verify:\
+\
+\uc0\u10003  Required environment variables exist\
+\
+\uc0\u10003  Database connection succeeds\
+\
+\uc0\u10003  Encryption key is valid\
+\
+\uc0\u10003  JWT configuration is valid\
+\
+\uc0\u10003  Log directory exists\
+\
+\uc0\u10003  Required secrets are configured\
+\
+Startup must fail if mandatory configuration is missing.\
+\
+---\
+\
+# 17. Version Control Rules\
+\
+Never commit:\
+\
+- .env\
+- .env.development\
+- .env.production\
+\
+Commit only:\
+\
+- .env.example\
+\
+---\
+\
+# 18. Definition of Complete\
+\
+Environment configuration is complete when:\
+\
+\uc0\u10003  All required variables defined\
+\
+\uc0\u10003  Secrets externalized\
+\
+\uc0\u10003  Encryption configured\
+\
+\uc0\u10003  Database connection validated\
+\
+\uc0\u10003  Logging configured\
+\
+\uc0\u10003  Startup validation implemented\
+\
+\uc0\u10003  Production ready\
+\
+---\
+\
+End of Document}

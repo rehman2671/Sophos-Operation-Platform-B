@@ -1,0 +1,503 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2870
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 # 02_ARCHITECTURE.md\
+\
+> Project: Sophos Operations Platform (SOP)\
+> Version: 1.0.0\
+> Status: Approved\
+> Owner: Single AI Agent\
+\
+---\
+\
+# 1. Architecture Overview\
+\
+Sophos Operations Platform (SOP) follows a modular monolithic architecture.\
+\
+The application runs locally using Docker and can later be deployed on Ubuntu Server without code changes.\
+\
+Each module is independent but shares common services, authentication, and database access.\
+\
+---\
+\
+# 2. Architecture Principles\
+\
+The architecture must always follow these principles:\
+\
+- Simple over Complex\
+- Modular over Monolithic Logic\
+- Shared Services over Duplicate Code\
+- Configuration over Hardcoding\
+- Production Ready by Default\
+- One Responsibility per Module\
+- Easy to Maintain\
+- Easy to Extend\
+\
+---\
+\
+# 3. High Level Architecture\
+\
+                    Browser\
+                       \uc0\u9474 \
+                       \uc0\u9660 \
+                 React Frontend\
+                       \uc0\u9474 \
+                REST API (JWT)\
+                       \uc0\u9474 \
+                       \uc0\u9660 \
+                FastAPI Backend\
+                       \uc0\u9474 \
+     \uc0\u9484 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9516 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9516 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9488 \
+     \uc0\u9474           \u9474           \u9474           \u9474 \
+ Authentication Dashboard  Firewall Endpoint\
+     \uc0\u9474           \u9474           \u9474           \u9474 \
+     \uc0\u9492 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9524 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9524 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9496 \
+                       \uc0\u9474 \
+                 Shared Services\
+                       \uc0\u9474 \
+                SQLAlchemy ORM\
+                       \uc0\u9474 \
+                  PostgreSQL\
+\
+                       \uc0\u9474 \
+\
+                Sophos Central API\
+                Sophos Firewall API\
+\
+---\
+\
+# 4. Project Structure\
+\
+project/\
+\
+backend/\
+frontend/\
+docs/\
+docker/\
+shared/\
+modules/\
+\
+.env.example\
+\
+README.md\
+\
+---\
+\
+# 5. Backend Structure\
+\
+backend/\
+\
+app/\
+\
+config/\
+\
+core/\
+\
+database/\
+\
+models/\
+\
+schemas/\
+\
+services/\
+\
+repositories/\
+\
+routers/\
+\
+middleware/\
+\
+utils/\
+\
+main.py\
+\
+---\
+\
+# 6. Frontend Structure\
+\
+frontend/\
+\
+src/\
+\
+api/\
+\
+components/\
+\
+layouts/\
+\
+pages/\
+\
+hooks/\
+\
+services/\
+\
+types/\
+\
+utils/\
+\
+App.tsx\
+\
+---\
+\
+# 7. Module Structure\
+\
+modules/\
+\
+auth/\
+\
+dashboard/\
+\
+endpoints/\
+\
+firewall/\
+\
+alerts/\
+\
+reports/\
+\
+settings/\
+\
+Each module contains only module-specific business logic.\
+\
+Modules must never directly access another module's internal implementation.\
+\
+Communication must happen through services or APIs.\
+\
+---\
+\
+# 8. Shared Layer\
+\
+Common reusable code belongs here.\
+\
+shared/\
+\
+constants/\
+\
+types/\
+\
+helpers/\
+\
+validators/\
+\
+logger/\
+\
+exceptions/\
+\
+No business logic should exist inside the shared folder.\
+\
+---\
+\
+# 9. Backend Layers\
+\
+Request\
+\
+\uc0\u8595 \
+\
+Router\
+\
+\uc0\u8595 \
+\
+Service\
+\
+\uc0\u8595 \
+\
+Repository\
+\
+\uc0\u8595 \
+\
+Database\
+\
+Response follows the reverse path.\
+\
+Business logic belongs only inside Services.\
+\
+Database queries belong only inside Repositories.\
+\
+---\
+\
+# 10. Module Responsibilities\
+\
+Authentication\
+\
+Responsible for:\
+\
+- Login\
+- JWT\
+- User Authentication\
+\
+Dashboard\
+\
+Responsible for:\
+\
+- Dashboard Summary\
+- Widgets\
+- Statistics\
+\
+Endpoints\
+\
+Responsible for:\
+\
+- Endpoint Inventory\
+- Endpoint Status\
+- Endpoint Details\
+\
+Firewall\
+\
+Responsible for:\
+\
+- Firewall Information\
+- Firewall Health\
+- Firewall Statistics\
+\
+Alerts\
+\
+Responsible for:\
+\
+- Alert List\
+- Alert History\
+\
+Reports\
+\
+Responsible for:\
+\
+- Report Generation\
+- Export\
+\
+Settings\
+\
+Responsible for:\
+\
+- Configuration\
+- Sophos API Credentials\
+\
+---\
+\
+# 11. Database Access\
+\
+Application must use only:\
+\
+FastAPI\
+\
+\uc0\u8595 \
+\
+SQLAlchemy\
+\
+\uc0\u8595 \
+\
+PostgreSQL\
+\
+Direct SQL queries inside business logic are not allowed.\
+\
+---\
+\
+# 12. API Communication\
+\
+Frontend never communicates directly with Sophos APIs.\
+\
+Browser\
+\
+\uc0\u8595 \
+\
+FastAPI\
+\
+\uc0\u8595 \
+\
+Sophos API\
+\
+\uc0\u8595 \
+\
+FastAPI\
+\
+\uc0\u8595 \
+\
+Browser\
+\
+All external communication must pass through backend services.\
+\
+---\
+\
+# 13. Authentication Flow\
+\
+User\
+\
+\uc0\u8595 \
+\
+Login\
+\
+\uc0\u8595 \
+\
+JWT Token\
+\
+\uc0\u8595 \
+\
+Protected API\
+\
+\uc0\u8595 \
+\
+Response\
+\
+Unauthorized requests must always return HTTP 401.\
+\
+---\
+\
+# 14. Synchronization Flow\
+\
+Sophos Central\
+\
+\uc0\u8595 \
+\
+Backend Sync Service\
+\
+\uc0\u8595 \
+\
+Database\
+\
+\uc0\u8595 \
+\
+Dashboard\
+\
+\uc0\u8595 \
+\
+User\
+\
+Dashboard always reads from the local database.\
+\
+Never directly from Sophos APIs.\
+\
+---\
+\
+# 15. Error Flow\
+\
+Application\
+\
+\uc0\u8595 \
+\
+Exception\
+\
+\uc0\u8595 \
+\
+Global Exception Handler\
+\
+\uc0\u8595 \
+\
+Standard JSON Response\
+\
+Every API must return a consistent response format.\
+\
+---\
+\
+# 16. Logging Flow\
+\
+Application\
+\
+\uc0\u8595 \
+\
+Logger\
+\
+\uc0\u8595 \
+\
+Console\
+\
+\uc0\u8595 \
+\
+Log File\
+\
+Structured logging must be used throughout the application.\
+\
+---\
+\
+# 17. Configuration\
+\
+Configuration must come only from:\
+\
+.env\
+\
+No credentials may exist inside source code.\
+\
+---\
+\
+# 18. Dependency Rules\
+\
+Allowed\
+\
+Module\
+\
+\uc0\u8595 \
+\
+Shared Services\
+\
+\uc0\u8595 \
+\
+Database\
+\
+Not Allowed\
+\
+Module A\
+\
+\uc0\u8595 \
+\
+Module B\
+\
+Modules must remain independent.\
+\
+---\
+\
+# 19. Scalability\
+\
+Version 1 supports:\
+\
+- Single User\
+- Single Organization\
+- Local Deployment\
+\
+Architecture should allow future expansion without major refactoring.\
+\
+---\
+\
+# 20. Deployment\
+\
+Development\
+\
+Docker Compose\
+\
+Production\
+\
+Ubuntu Server\
+\
+No code modification should be required between environments.\
+\
+Only environment variables should change.\
+\
+---\
+\
+# 21. Architecture Rules\
+\
+Always follow:\
+\
+\uc0\u10003  Modular Design\
+\
+\uc0\u10003  Service Layer\
+\
+\uc0\u10003  Repository Pattern\
+\
+\uc0\u10003  Environment Configuration\
+\
+\uc0\u10003  Shared Components\
+\
+\uc0\u10003  Independent Modules\
+\
+\uc0\u10003  Production Ready Code\
+\
+\uc0\u10003  No Mock Data\
+\
+\uc0\u10003  No Hardcoding\
+\
+\uc0\u10003  Database Migrations Only\
+\
+---\
+\
+End of Document}
